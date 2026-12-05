@@ -59,6 +59,10 @@ changing `sync.mjs` use Actions, sheet-sync, Run workflow to test it.
 
 ## Data quirks
 
+* Sheet columns A-L are read by fixed position, so never insert a column among them. Newer columns
+  are found by header text: "1st Serve Unreturned" (column M) is matched on the word "unreturned".
+  Add any future column at the end of the tab. A trailing `*` on an unreturned value means show
+  courts only; the sync turns it into a flag and the site footnotes it.
 * Toronto and Montreal are canonicalised to "Canadian Open". Per-year display names are kept for the
   season-summary modal.
 * COVID-cancelled cells (nine of them) are labelled distinctly from ordinary missing data.
