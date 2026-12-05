@@ -57,12 +57,13 @@ function kv(lab, val, band) {
 function summary(t, y, r, big) {
   let h = `<div class="tip-h">${t} ${y}</div><div class="tip-sub">${r.surface || ''}${r.elevation != null ? ' · ' + r.elevation + 'm elevation' : ''}</div>`;
   h += kv('CPI', r.cpi != null ? `${r.cpi} — ${BANDS[cpiBand(r.cpi)]}` : null, r.cpi != null ? cpiBand(r.cpi) : null);
-  /* the numeric score is shown on the Overall speed rating tab only. Clay's -5
+  h += kv('Overall speed rating', r.osrLabel, r.osr != null ? sBand(r.osr) : null);
+  /* the numeric score is shown on the Overall speed rating tab only, on its own
+     plain row (beside the label chip it wrapped in the 260px tooltip). Clay's -5
      adjustment can push a score just below 0 (Monte Carlo '21), so the display
      is clamped to the 0-100 scale; the label is unaffected. */
-  const osrTxt = r.osrLabel && r.osr != null && location.pathname.startsWith('/overall-speed-rating')
-    ? `${r.osrLabel} · ${Math.min(100, Math.max(0, r.osr)).toFixed(1)} / 100` : r.osrLabel;
-  h += kv('Overall speed rating', osrTxt, r.osr != null ? sBand(r.osr) : null);
+  if (r.osr != null && location.pathname.startsWith('/overall-speed-rating'))
+    h += kv('Speed score', `${Math.min(100, Math.max(0, r.osr)).toFixed(1)} / 100`);
   h += kv('Ace rate', r.aceRate != null ? (r.aceRate * 100).toFixed(1) + '%' : null, r.aceRate != null ? aceBand(r.aceRate) : null);
   h += kv('1st serve unreturned', unretTxt(r, true), r.unret != null ? unretBand(r.unret) : null);
   h += kv('Rally length', r.rallyLength != null ? r.rallyLength + ' shots' : null, r.rallyLength != null ? rallyBand(r.rallyLength) : null);
