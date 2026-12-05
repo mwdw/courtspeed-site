@@ -52,6 +52,17 @@ function normElev(v) {
   return m ? parseFloat(m[1]) : null;
 }
 const str = v => (v == null ? null : String(v).trim() || null);
+/** 1st-serve unreturned rate -> { v: fraction | null, show: bool }.
+ *  Accepts 37.4 / "37.4" / "37.4%" / 0.374; a trailing "*" in the sheet means
+ *  the figure is from show courts only and is kept as a flag. */
+function normUnret(v) {
+  if (v == null || v === '') return { v: null, show: false };
+  const s = String(v).trim();
+  const show = s.includes('*');
+  const f = parseFloat(s.replace(/[*%\s]/g, ''));
+  if (isNaN(f)) return { v: null, show: false };
+  return { v: +(f < 1.5 ? f : f / 100).toFixed(4), show };
+}
 
 async function loadWorkbook() {
   if (process.env.SYNC_XLSX) {
@@ -90,6 +101,11 @@ for (const year of YEARS) {
   const ws = wb.Sheets[`CPI ${year}`];
   if (!ws) { console.warn(`missing tab CPI ${year}`); data[year] = []; continue; }
   const rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true });
+  // Columns A-L are read by fixed position below. Newer columns are found by
+  // HEADER TEXT instead, so a column added at the end of a tab (or missing from
+  // an older tab) can never shift or break the existing ones.
+  const hdr = (rows[0] || []).map(h => String(h ?? ''));
+  const uCol = hdr.findIndex(h => /unreturned/i.test(h));
   const out = [];
   rows.slice(1).forEach((row, i) => {
     const name = str(row[0]);
@@ -100,6 +116,7 @@ for (const year of YEARS) {
     // hyperlink on the CPI cell (column B)
     const addr = XLSX.utils.encode_cell({ r: i + 1, c: 1 });
     const link = ws[addr] && ws[addr].l ? ws[addr].l.Target : null;
+    const un = uCol >= 0 ? normUnret(row[uCol]) : { v: null, show: false };
     out.push({
       tournament: canon,
       displayName: name,
@@ -112,6 +129,8 @@ for (const year of YEARS) {
       holdPct: normPct(row[9]),
       rallyLength: normNum(row[10]),
       rad: normNum(row[11]),
+      unretRate: un.v,
+      ...(un.show ? { unretShow: true } : {}),
       ...(link ? { cpiSource: link } : {}),
     });
   });
@@ -145,17 +164,41 @@ if (existsSync(outPathPrev)) {
 // inherited links above, exactly as before.
 if (process.env.SHEETS_API_KEY) {
   try {
-    const ranges = YEARS.map(y => `ranges=${encodeURIComponent(`CPI ${y}!A1:B40`)}`).join('&');
+    // A1:Z40, not A1:B40: later columns (e.g. M, 1st Serve Unreturned) come from here too.
+    const ranges = YEARS.map(y => `ranges=${encodeURIComponent(`CPI ${y}!A1:Z40`)}`).join('&');
     const fields = encodeURIComponent('sheets(properties/title,data/rowData/values(formattedValue,hyperlink))');
     const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}?key=${process.env.SHEETS_API_KEY}&${ranges}&fields=${fields}`;
     const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
     if (!res.ok) throw new Error(`sheets api ${res.status}`);
     const body = await res.json();
-    let set = 0, cleared = 0, tabs = 0;
+    let set = 0, cleared = 0, tabs = 0, uTabs = 0, uVals = 0, uShow = 0;
     for (const sheet of body.sheets || []) {
       const year = String(sheet.properties?.title || '').replace(/^CPI\s*/, '');
       const recs = data[year];
       if (!recs) continue;
+      // 1st Serve Unreturned, located by header text. The gviz CSV fallback
+      // silently DROPS text cells in a mostly-numeric column, so show-court
+      // values like "30.0*" vanish there; formattedValue here keeps them.
+      // Authoritative for any tab whose header row has the column.
+      const apiRows = sheet.data?.[0]?.rowData || [];
+      const uIdx = (apiRows[0]?.values || []).findIndex(c => /unreturned/i.test(c?.formattedValue || ''));
+      if (uIdx >= 0) {
+        uTabs++;
+        const um = new Map();
+        for (const row of apiRows.slice(1)) {
+          const name = row.values?.[0]?.formattedValue;
+          if (name) um.set(CANON.get(String(name).trim().toLowerCase()) || String(name).trim(),
+            normUnret(row.values?.[uIdx]?.formattedValue));
+        }
+        for (const r of recs) {
+          const u = um.get(r.tournament);
+          if (!u) continue;
+          r.unretRate = u.v;
+          if (u.show) r.unretShow = true; else delete r.unretShow;
+          if (u.v != null) uVals++;
+          if (u.show) uShow++;
+        }
+      }
       // name -> hyperlink, read straight off column B
       const links = new Map();
       for (const row of sheet.data?.[0]?.rowData || []) {
@@ -173,7 +216,7 @@ if (process.env.SHEETS_API_KEY) {
         else if (r.cpiSource) { delete r.cpiSource; cleared++; }
       }
     }
-    console.log(`sheets api: ${tabs} tabs, ${set} links set, ${cleared} cleared`);
+    console.log(`sheets api: ${tabs} tabs, ${set} links set, ${cleared} cleared; unreturned: ${uVals} values from ${uTabs} tabs (${uShow} show-court)`);
   } catch (e) {
     console.warn(`sheets api failed (${e.message}) — keeping inherited links`);
   }
