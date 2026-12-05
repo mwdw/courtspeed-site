@@ -1,7 +1,7 @@
 /** Server-side HTML builders — matrix tables, legends, sidebar. */
 import {
   R, YEARS, ORDER, SLAMS, COVID, VENUE, MONTH, BALLCHANGE,
-  surfaceOf, cpiBand, radBand, bandFromScore, aceBand, rallyBand, BAND_LABEL,
+  surfaceOf, cpiBand, radBand, bandFromScore, aceBand, rallyBand, unretBand, BAND_LABEL,
 } from './data.mjs';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -14,6 +14,10 @@ export const VIEWS = {
   ace: { get: r => r.aceRate, fmt: v => fmtPct(v) + '%',
     band: r => r.aceRate != null ? aceBand(r.aceRate) : null,
     avgband: aceBand, avgfmt: v => fmtPct(v) + '%' },
+  unret: { get: r => r.unretRate, fmt: v => fmtPct(v) + '%',
+    band: r => r.unretRate != null ? unretBand(r.unretRate) : null,
+    mark: r => r.unretShow ? '<span class="ast" title="Show courts only">*</span>' : '',
+    avgband: unretBand, avgfmt: v => fmtPct(v) + '%' },
   rally: { get: r => r.rallyLength, fmt: fmtNum,
     band: r => r.rallyLength != null ? rallyBand(r.rallyLength) : null,
     avgband: rallyBand, avgfmt: v => v.toFixed(2) },
@@ -94,7 +98,7 @@ export function matrix(viewKey, { avg = false, ballmarks = false, novc = false }
       const bandCls = b != null ? ` b${b}` : '';
       const disp = viewKey === 'osr'
         ? BAND_LABEL[b].replace('Medium', 'Med').replace('-', ' ')
-        : v.fmt(val);
+        : v.fmt(val) + (v.mark ? v.mark(r) : '');
       const src = viewKey === 'cpi' && (r.cpiSource || r.cpiSourceLocal) ? ' src' : '';
       cells.push(`<td class="v${bandCls}${src}${cls}"${attr} data-k="${esc(k)}" tabindex="0">${disp}</td>`);
     }
@@ -118,6 +122,7 @@ const chips = ranges => ranges.map(([rng, lab], i) =>
 export const LEGEND = {
   cpi: chips([['<30', 'Slow'], ['30–34.9', 'Medium-slow'], ['35–39.9', 'Medium'], ['40–44.9', 'Medium-fast'], ['45+', 'Fast']]),
   ace: chips([['<7%', 'Low'], ['7–8.5', 'Medium-low'], ['8.5–9.5', 'Medium'], ['9.5–11', 'Medium-high'], ['>11%', 'High']]),
+  unret: chips([['<30%', 'Low'], ['30–33.9', 'Medium-low'], ['34–37.9', 'Medium'], ['38–41.9', 'Medium-high'], ['42%+', 'High']]),
   rally: chips([['>4.7', 'Long'], ['4.4–4.7', 'Medium-long'], ['4.2–4.4', 'Medium'], ['3.9–4.2', 'Medium-short'], ['<3.9', 'Short']]),
   rad: chips([['>1.0', 'Dense'], ['0.975–1.0', 'Denser'], ['0.96–0.975', 'Medium'], ['0.94–0.96', 'Thinner'], ['<0.94', 'Thin']]),
 };

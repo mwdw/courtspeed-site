@@ -46,6 +46,8 @@ export const BAND_LABEL = ['Slow', 'Medium-slow', 'Medium', 'Medium-fast', 'Fast
 export const bandFromScore = s => s == null ? null : s < 30 ? 0 : s < 45 ? 1 : s < 55 ? 2 : s < 70 ? 3 : 4;
 /* legend-exact bands for the ace & rally matrices (sAce/sRally above feed OSR only) */
 export const aceBand = v => v < 0.07 ? 0 : v <= 0.085 ? 1 : v <= 0.095 ? 2 : v <= 0.11 ? 3 : 4;
+/* 1st-serve unreturned rate (fraction), four points wide: <30 / 30-33.9 / 34-37.9 / 38-41.9 / 42+ */
+export const unretBand = v => v < 0.30 ? 0 : v < 0.34 ? 1 : v < 0.38 ? 2 : v < 0.42 ? 3 : 4;
 export const rallyBand = v => v > 4.7 ? 0 : v >= 4.4 ? 1 : v >= 4.2 ? 2 : v >= 3.9 ? 3 : 4;
 // CPI bands, each 5 wide and half-open: <30 / 30-34.9 / 35-39.9 / 40-44.9 / 45+
 // (ITF categories). Until Nov 2026 the top edge was <=44, so 44.1 counted as Fast.
@@ -97,6 +99,8 @@ export function clientPayload() {
       holdPct: r.holdPct, osr: r.osr, osrLabel: r.osrLabel,
       cpiSource: r.cpiSourceLocal || r.cpiSource,
       ...(r.cpiSourceThumb ? { cpiThumb: r.cpiSourceThumb } : {}),
+      ...(r.unretRate != null ? { unret: r.unretRate } : {}),
+      ...(r.unretShow ? { unretShow: true } : {}),
     };
     if (r.displayName && r.displayName !== r.tournament) D[k].displayName = r.displayName;
   }
