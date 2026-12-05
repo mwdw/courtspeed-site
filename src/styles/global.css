@@ -102,6 +102,7 @@ tbody tr:last-child td, tbody tr:last-child th { border-bottom:0; }
 .chip.b0 { background:var(--b0bg); color:var(--b0fg); } .chip.b1 { background:var(--b1bg); color:var(--b1fg); }
 .chip.b2 { background:var(--b2bg); color:var(--b2fg); } .chip.b3 { background:var(--b3bg); color:var(--b3fg); }
 .chip.b4 { background:var(--b4bg); color:var(--b4fg); }
+.ast { font-size:.85em; opacity:.75; margin-left:1px; }
 .vcmark { display:inline-block; width:3px; height:11px; background:var(--vc); vertical-align:-1px; border-radius:1px; }
 .bcmark { display:inline-block; width:3px; height:11px; background:var(--bcol); vertical-align:-1px; border-radius:1px; }
 .legend .meta { flex-basis:100%; margin-top:2px; }
@@ -194,12 +195,13 @@ footer a { color:inherit; }
   nav a .full { display:none; }
   nav a .short { display:inline; }
   nav a { padding:8px 10px 10px; font-size:13px; }
-  /* reorder so the two rows pack evenly: Balls joins row 1 */
+  /* reorder so the rows pack evenly: Balls moves up beside Weather.
+     nth-child indexes follow NAV in Base.astro: renumber if a tab is added. */
   nav a:nth-child(1) { order:1; } nav a:nth-child(2) { order:2; }
   nav a:nth-child(3) { order:3; } nav a:nth-child(4) { order:4; }
-  nav a:nth-child(7) { order:5; } nav a:nth-child(5) { order:6; }
-  nav a:nth-child(6) { order:7; } nav a:nth-child(8) { order:8; }
-  nav a:nth-child(9) { order:9; }
+  nav a:nth-child(5) { order:5; } nav a:nth-child(8) { order:6; }
+  nav a:nth-child(6) { order:7; } nav a:nth-child(7) { order:8; }
+  nav a:nth-child(9) { order:9; } nav a:nth-child(10) { order:10; }
   .tn-f { display:none; }
   .tn-s { display:inline; }
 }
