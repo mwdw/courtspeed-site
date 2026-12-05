@@ -2,6 +2,14 @@
 import '../styles/global.css';
 import { clientPayload } from '../lib/data.mjs';
 import { sidebar, logoSvg } from '../lib/render.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+// public/app.js is served with a 4h cache and no fingerprint, so after a change
+// returning visitors kept running OLD JS against NEW pages. Stamp the URL with
+// a hash of the file's contents: a changed script gets a new URL, an unchanged
+// one keeps its cache.
+const appV = createHash('sha1').update(readFileSync(join(process.cwd(), 'public', 'app.js'))).digest('hex').slice(0, 8);
 
 interface Props {
   title?: string;
@@ -128,6 +136,6 @@ document.documentElement.dataset.theme =
 <div id="modalbg"><div id="modal"><button id="mclose">×</button><div id="mbody"></div></div></div>
 
 <script type="application/json" id="cs-data" set:html={payload} />
-<script src="/app.js" defer is:inline></script>
+<script src={`/app.js?v=${appV}`} defer is:inline></script>
 </body>
 </html>
