@@ -3144,7 +3144,7 @@
    "displayName": "Roland Garros",
    "cpi": null,
    "surface": "Clay",
-   "aceRate": null,
+   "aceRate": 0.087,
    "winner": "Zverev",
    "elevation": 40,
    "ball": "Wilson",
