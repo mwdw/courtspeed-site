@@ -177,6 +177,7 @@ export function sidebar(now = new Date()) {
   const trend = [
     ['cpi', 'Avg CPI', v => v.toFixed(1), true],
     ['aceRate', 'Avg ace rate', v => (v * 100).toFixed(1) + '%', true],
+    ['unretRate', 'Avg unreturned', v => +(v * 100).toFixed(1) + '%', true],
     ['rallyLength', 'Avg rally', v => v.toFixed(2), false],
   ].map(([key, label, fmt, upIsFast]) => {
     const wins = ORDER.map(t => [t, windowFor(t, key)]).filter(([, w]) => w);
