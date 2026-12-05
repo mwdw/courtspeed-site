@@ -170,12 +170,12 @@ addEventListener('load', () => setTimeout(() => {
 
 /* trends */
 let metric = 'cpi';
-const FMT = { cpi: v => v.toFixed(1), aceRate: v => (v * 100).toFixed(1) + '%', rallyLength: v => v.toFixed(2) };
-const MNAME = { cpi: 'Court Pace Index', aceRate: 'Ace rate', rallyLength: 'Rally length' };
+const FMT = { cpi: v => v.toFixed(1), aceRate: v => (v * 100).toFixed(1) + '%', unret: v => +(v * 100).toFixed(1) + '%', rallyLength: v => v.toFixed(2) };
+const MNAME = { cpi: 'Court Pace Index', aceRate: 'Ace rate', unret: '1st serve unreturned', rallyLength: 'Rally length' };
 const DOT = { Hard: 'var(--hard)', Clay: 'var(--clay)', Grass: 'var(--grass)' };
-const YRANGE = { cpi: [18, 52], aceRate: [0.04, 0.175], rallyLength: [3.3, 5.3] };
-const YTICK = { cpi: { small: 10, big: 5 }, aceRate: { small: 0.04, big: 0.02 }, rallyLength: { small: 0.5, big: 0.25 } };
-const YFMT = { cpi: v => v.toFixed(0), aceRate: v => (v * 100).toFixed(0) + '%', rallyLength: v => v.toFixed(2).replace(/0$/, '') };
+const YRANGE = { cpi: [18, 52], aceRate: [0.04, 0.175], unret: [0.24, 0.48], rallyLength: [3.3, 5.3] };
+const YTICK = { cpi: { small: 10, big: 5 }, aceRate: { small: 0.04, big: 0.02 }, unret: { small: 0.08, big: 0.04 }, rallyLength: { small: 0.5, big: 0.25 } };
+const YFMT = { cpi: v => v.toFixed(0), aceRate: v => (v * 100).toFixed(0) + '%', unret: v => (v * 100).toFixed(0) + '%', rallyLength: v => v.toFixed(2).replace(/0$/, '') };
 
 function chartSVG(t, m, W, H) {
   const data = YEARS.map(y => { const r = D[t + '|' + y]; return [y, r && r[m] != null ? r[m] : null]; });
