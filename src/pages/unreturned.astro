@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { matrix, thRow, LEGEND } from '../lib/render.mjs';
+---
+<Base path="/unreturned" title="ATP 1st Serve Unreturned Rate by Tournament 2012–2026 | Court Speed">
+  <div class="tablewrap"><table>
+    <thead set:html={thRow('Average of available unreturned rates, 2023–2026')} />
+    <tbody set:html={matrix('unret', { avg: true })} />
+  </table></div>
+  <div class="legend">
+    <span class="lt">1st serve unreturned</span><Fragment set:html={LEGEND.unret} />
+    <span class="meta">1st serve unreturned rate. Wimbledon &amp; US Open IBM, other events Infosys/ATP · * show courts only · <span class="vcmark"></span> venue change</span>
+  </div>
+</Base>
