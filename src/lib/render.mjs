@@ -14,10 +14,11 @@ export const VIEWS = {
   ace: { get: r => r.aceRate, fmt: v => fmtPct(v) + '%',
     band: r => r.aceRate != null ? aceBand(r.aceRate) : null,
     avgband: aceBand, avgfmt: v => fmtPct(v) + '%' },
-  unret: { get: r => r.unretRate, fmt: v => fmtPct(v) + '%',
+  // unreturned drops a trailing .0 (44% not 44.0%); keep in sync with unretTxt in app.js
+  unret: { get: r => r.unretRate, fmt: v => +fmtPct(v) + '%',
     band: r => r.unretRate != null ? unretBand(r.unretRate) : null,
     mark: r => r.unretShow ? '<span class="ast" title="Show courts only">*</span>' : '',
-    avgband: unretBand, avgfmt: v => fmtPct(v) + '%' },
+    avgband: unretBand, avgfmt: v => +fmtPct(v) + '%' },
   rally: { get: r => r.rallyLength, fmt: fmtNum,
     band: r => r.rallyLength != null ? rallyBand(r.rallyLength) : null,
     avgband: rallyBand, avgfmt: v => v.toFixed(2) },
