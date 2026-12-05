@@ -9,6 +9,8 @@ const score = (v, a, b) => Math.max(0, Math.min(100, (v - a) / (b - a) * 100));
 const sBand = s => s < 30 ? 0 : s < 45 ? 1 : s < 55 ? 2 : s < 70 ? 3 : 4;
 const aceBand = v => v < 0.07 ? 0 : v <= 0.085 ? 1 : v <= 0.095 ? 2 : v <= 0.11 ? 3 : 4;
 const rallyBand = v => v > 4.7 ? 0 : v >= 4.4 ? 1 : v >= 4.2 ? 2 : v >= 3.9 ? 3 : 4;
+const unretBand = v => v < 0.30 ? 0 : v < 0.34 ? 1 : v < 0.38 ? 2 : v < 0.42 ? 3 : 4; /* keep in sync with src/lib/data.mjs */
+const unretTxt = (r, long) => r.unret == null ? null : (r.unret * 100).toFixed(1) + '%' + (r.unretShow ? (long ? ' (show courts only)' : '*') : '');
 
 /* theme */
 const root = document.documentElement, tbtn = document.getElementById('theme');
@@ -57,6 +59,7 @@ function summary(t, y, r, big) {
   h += kv('CPI', r.cpi != null ? `${r.cpi} — ${BANDS[cpiBand(r.cpi)]}` : null, r.cpi != null ? cpiBand(r.cpi) : null);
   h += kv('Overall speed rating', r.osrLabel, r.osr != null ? sBand(r.osr) : null);
   h += kv('Ace rate', r.aceRate != null ? (r.aceRate * 100).toFixed(1) + '%' : null, r.aceRate != null ? aceBand(r.aceRate) : null);
+  h += kv('1st serve unreturned', unretTxt(r, true), r.unret != null ? unretBand(r.unret) : null);
   h += kv('Rally length', r.rallyLength != null ? r.rallyLength + ' shots' : null, r.rallyLength != null ? rallyBand(r.rallyLength) : null);
   h += kv('Air density (RAD)', r.rad != null ? r.rad.toFixed(3) : null, r.rad != null ? radBand(r.rad) : null);
   h += kv('Hold %', r.holdPct != null ? (r.holdPct * 100).toFixed(1) + '%' : null);
@@ -115,15 +118,16 @@ document.addEventListener('click', e => {
       h += kv('Slowest', `${sorted[sorted.length - 1][0]} — ${sorted[sorted.length - 1][1].cpi}`, cpiBand(sorted[sorted.length - 1][1].cpi));
     }
     const chip = (v, b) => v == null ? '<span class="dim">–</span>' : (b != null ? `<span class="chip b${b}">${v}</span>` : v);
-    h += `<div class="yscroll"><table class="ytable"><thead><tr><th>Tournament</th><th>CPI</th><th>Ace</th><th>Rally</th><th>RAD</th><th>Ball</th><th>Rating</th><th>Champion</th></tr></thead><tbody>`;
+    h += `<div class="yscroll"><table class="ytable"><thead><tr><th>Tournament</th><th>CPI</th><th>Ace</th><th>Unret</th><th>Rally</th><th>RAD</th><th>Ball</th><th>Rating</th><th>Champion</th></tr></thead><tbody>`;
     ORDER.forEach(t => {
       const r = D[t + '|' + y];
       const nm = (r && r.displayName) || t;
-      if (COVID.includes(t + '|' + y)) { h += `<tr><td>${nm}</td><td colspan="7" class="dim" style="letter-spacing:.08em;font-size:9px">COVID</td></tr>`; return; }
-      if (!r) { h += `<tr><td>${nm}</td><td colspan="7" class="dim">–</td></tr>`; return; }
+      if (COVID.includes(t + '|' + y)) { h += `<tr><td>${nm}</td><td colspan="8" class="dim" style="letter-spacing:.08em;font-size:9px">COVID</td></tr>`; return; }
+      if (!r) { h += `<tr><td>${nm}</td><td colspan="8" class="dim">–</td></tr>`; return; }
       h += `<tr><td>${nm}</td>` +
         `<td>${chip(r.cpi, r.cpi != null ? cpiBand(r.cpi) : null)}</td>` +
         `<td>${chip(r.aceRate != null ? (r.aceRate * 100).toFixed(1) + '%' : null, r.aceRate != null ? aceBand(r.aceRate) : null)}</td>` +
+        `<td>${chip(unretTxt(r, false), r.unret != null ? unretBand(r.unret) : null)}</td>` +
         `<td>${chip(r.rallyLength, r.rallyLength != null ? rallyBand(r.rallyLength) : null)}</td>` +
         `<td>${chip(r.rad != null ? r.rad.toFixed(3) : null, r.rad != null ? radBand(r.rad) : null)}</td>` +
         `<td>${r.ball || '<span class="dim">–</span>'}</td>` +
