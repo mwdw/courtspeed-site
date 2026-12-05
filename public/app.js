@@ -10,7 +10,7 @@ const sBand = s => s < 30 ? 0 : s < 45 ? 1 : s < 55 ? 2 : s < 70 ? 3 : 4;
 const aceBand = v => v < 0.07 ? 0 : v <= 0.085 ? 1 : v <= 0.095 ? 2 : v <= 0.11 ? 3 : 4;
 const rallyBand = v => v > 4.7 ? 0 : v >= 4.4 ? 1 : v >= 4.2 ? 2 : v >= 3.9 ? 3 : 4;
 const unretBand = v => v < 0.30 ? 0 : v < 0.34 ? 1 : v < 0.38 ? 2 : v < 0.42 ? 3 : 4; /* keep in sync with src/lib/data.mjs */
-const unretTxt = (r, long) => r.unret == null ? null : (r.unret * 100).toFixed(1) + '%' + (r.unretShow ? (long ? ' (show courts only)' : '*') : '');
+const unretTxt = (r, long) => r.unret == null ? null : +(r.unret * 100).toFixed(1) + '%' + (r.unretShow ? (long ? ' (show courts only)' : '*') : '');
 
 /* theme */
 const root = document.documentElement, tbtn = document.getElementById('theme');
