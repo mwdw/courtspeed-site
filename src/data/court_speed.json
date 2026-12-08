@@ -3245,9 +3245,7 @@
    "rallyLength": 4.05,
    "rad": null,
    "unretRate": 0.395,
-   "cpiSource": "https://i.postimg.cc/BnbWnTYb/Screenshot-2026-11-07-at-13-33-48.png",
-   "cpiSourceLocal": "/sources/ec5ab76b736d.webp",
-   "cpiSourceThumb": "/sources/ec5ab76b736d-t.webp"
+   "cpiSource": "https://i.postimg.cc/BnbWnTYb/Screenshot-2026-11-07-at-13-33-48.png"
   },
   {
    "tournament": "ATP Finals",
@@ -3262,7 +3260,9 @@
    "rallyLength": 4.01,
    "rad": null,
    "unretRate": 0.435,
-   "cpiSource": "https://i.postimg.cc/htW1wjjK/xxxx.jpg"
+   "cpiSource": "https://i.postimg.cc/htW1wjjK/xxxx.jpg",
+   "cpiSourceLocal": "/sources/0b5627f75fc8.webp",
+   "cpiSourceThumb": "/sources/0b5627f75fc8-t.webp"
   }
  ]
 }
