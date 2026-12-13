@@ -1587,7 +1587,9 @@
    "rallyLength": null,
    "rad": null,
    "unretRate": null,
-   "cpiSource": "https://i.postimg.cc/YSpy1tyf/IMG-0536.jpg"
+   "cpiSource": "https://i.postimg.cc/YSpy1tyf/IMG-0536.jpg",
+   "cpiSourceLocal": "/sources/579140914734.webp",
+   "cpiSourceThumb": "/sources/579140914734-t.webp"
   },
   {
    "tournament": "Rome",
@@ -1644,7 +1646,9 @@
    "rallyLength": null,
    "rad": null,
    "unretRate": null,
-   "cpiSource": "https://i.postimg.cc/sXZtM2f5/IMG-7057.jpg"
+   "cpiSource": "https://i.postimg.cc/sXZtM2f5/IMG-7057.jpg",
+   "cpiSourceLocal": "/sources/097e835b8426.webp",
+   "cpiSourceThumb": "/sources/097e835b8426-t.webp"
   },
   {
    "tournament": "Cincinnati",
@@ -2785,7 +2789,9 @@
    "rallyLength": 3.78,
    "rad": null,
    "unretRate": 0.432,
-   "cpiSource": "https://i.postimg.cc/sXZtM2f5/IMG-7057.jpg"
+   "cpiSource": "https://i.postimg.cc/sXZtM2f5/IMG-7057.jpg",
+   "cpiSourceLocal": "/sources/097e835b8426.webp",
+   "cpiSourceThumb": "/sources/097e835b8426-t.webp"
   },
   {
    "tournament": "ATP Finals",
@@ -2946,7 +2952,9 @@
    "rallyLength": 3.7,
    "rad": 0.9531,
    "unretRate": 0.422,
-   "cpiSource": "https://i.postimg.cc/sXZtM2f5/IMG-7057.jpg"
+   "cpiSource": "https://i.postimg.cc/sXZtM2f5/IMG-7057.jpg",
+   "cpiSourceLocal": "/sources/097e835b8426.webp",
+   "cpiSourceThumb": "/sources/097e835b8426-t.webp"
   },
   {
    "tournament": "Cincinnati",
@@ -2961,7 +2969,9 @@
    "rallyLength": 3.58,
    "rad": 0.922,
    "unretRate": 0.425,
-   "cpiSource": "https://i.postimg.cc/sXZtM2f5/IMG-7057.jpg"
+   "cpiSource": "https://i.postimg.cc/sXZtM2f5/IMG-7057.jpg",
+   "cpiSourceLocal": "/sources/097e835b8426.webp",
+   "cpiSourceThumb": "/sources/097e835b8426-t.webp"
   },
   {
    "tournament": "US Open",
@@ -3024,7 +3034,9 @@
    "rallyLength": 4.06,
    "rad": null,
    "unretRate": 0.385,
-   "cpiSource": "https://i.postimg.cc/85pkYZq0/ATP-Finals-CPI-2026.png"
+   "cpiSource": "https://i.postimg.cc/85pkYZq0/ATP-Finals-CPI-2026.png",
+   "cpiSourceLocal": "/sources/9062c1260425.webp",
+   "cpiSourceThumb": "/sources/9062c1260425-t.webp"
   }
  ],
  "2026": [
@@ -3055,7 +3067,9 @@
    "rallyLength": 4.14,
    "rad": 0.9538,
    "unretRate": 0.383,
-   "cpiSource": "https://i.postimg.cc/7ZQ1nxZT/IMG-7037.jpg"
+   "cpiSource": "https://i.postimg.cc/7ZQ1nxZT/IMG-7037.jpg",
+   "cpiSourceLocal": "/sources/0398b793cd47.webp",
+   "cpiSourceThumb": "/sources/0398b793cd47-t.webp"
   },
   {
    "tournament": "Miami",
@@ -3070,7 +3084,9 @@
    "rallyLength": 3.93,
    "rad": 0.97,
    "unretRate": 0.413,
-   "cpiSource": "https://i.postimg.cc/7ZQ1nxZT/IMG-7037.jpg"
+   "cpiSource": "https://i.postimg.cc/7ZQ1nxZT/IMG-7037.jpg",
+   "cpiSourceLocal": "/sources/0398b793cd47.webp",
+   "cpiSourceThumb": "/sources/0398b793cd47-t.webp"
   },
   {
    "tournament": "Monte Carlo",
@@ -3085,7 +3101,9 @@
    "rallyLength": 4.62,
    "rad": 0.9835,
    "unretRate": 0.283,
-   "cpiSource": "https://i.postimg.cc/7ZQ1nxZT/IMG-7037.jpg"
+   "cpiSource": "https://i.postimg.cc/7ZQ1nxZT/IMG-7037.jpg",
+   "cpiSourceLocal": "/sources/0398b793cd47.webp",
+   "cpiSourceThumb": "/sources/0398b793cd47-t.webp"
   },
   {
    "tournament": "Madrid",
@@ -3100,7 +3118,9 @@
    "rallyLength": 3.84,
    "rad": 0.905,
    "unretRate": 0.361,
-   "cpiSource": "https://i.postimg.cc/7ZQ1nxZT/IMG-7037.jpg"
+   "cpiSource": "https://i.postimg.cc/7ZQ1nxZT/IMG-7037.jpg",
+   "cpiSourceLocal": "/sources/0398b793cd47.webp",
+   "cpiSourceThumb": "/sources/0398b793cd47-t.webp"
   },
   {
    "tournament": "Rome",
@@ -3115,7 +3135,9 @@
    "rallyLength": 4.56,
    "rad": 0.977,
    "unretRate": 0.294,
-   "cpiSource": "https://i.postimg.cc/7ZQ1nxZT/IMG-7037.jpg"
+   "cpiSource": "https://i.postimg.cc/7ZQ1nxZT/IMG-7037.jpg",
+   "cpiSourceLocal": "/sources/0398b793cd47.webp",
+   "cpiSourceThumb": "/sources/0398b793cd47-t.webp"
   },
   {
    "tournament": "Roland Garros",
@@ -3158,7 +3180,9 @@
    "rallyLength": 4.12,
    "rad": 0.9508,
    "unretRate": 0.364,
-   "cpiSource": "https://i.postimg.cc/7ZQ1nxZT/IMG-7037.jpg"
+   "cpiSource": "https://i.postimg.cc/7ZQ1nxZT/IMG-7037.jpg",
+   "cpiSourceLocal": "/sources/0398b793cd47.webp",
+   "cpiSourceThumb": "/sources/0398b793cd47-t.webp"
   },
   {
    "tournament": "Cincinnati",
@@ -3173,7 +3197,9 @@
    "rallyLength": 3.82,
    "rad": 0.9307,
    "unretRate": 0.422,
-   "cpiSource": "https://i.postimg.cc/7ZQ1nxZT/IMG-7037.jpg"
+   "cpiSource": "https://i.postimg.cc/7ZQ1nxZT/IMG-7037.jpg",
+   "cpiSourceLocal": "/sources/0398b793cd47.webp",
+   "cpiSourceThumb": "/sources/0398b793cd47-t.webp"
   },
   {
    "tournament": "US Open",
@@ -3202,7 +3228,9 @@
    "rallyLength": 4.09,
    "rad": 0.9701,
    "unretRate": 0.393,
-   "cpiSource": "https://i.postimg.cc/7ZQ1nxZT/IMG-7037.jpg"
+   "cpiSource": "https://i.postimg.cc/7ZQ1nxZT/IMG-7037.jpg",
+   "cpiSourceLocal": "/sources/0398b793cd47.webp",
+   "cpiSourceThumb": "/sources/0398b793cd47-t.webp"
   },
   {
    "tournament": "Paris",
@@ -3217,7 +3245,9 @@
    "rallyLength": 4.05,
    "rad": null,
    "unretRate": 0.395,
-   "cpiSource": "https://i.postimg.cc/BnbWnTYb/Screenshot-2026-11-07-at-13-33-48.png"
+   "cpiSource": "https://i.postimg.cc/BnbWnTYb/Screenshot-2026-11-07-at-13-33-48.png",
+   "cpiSourceLocal": "/sources/ec5ab76b736d.webp",
+   "cpiSourceThumb": "/sources/ec5ab76b736d-t.webp"
   },
   {
    "tournament": "ATP Finals",
@@ -3232,7 +3262,9 @@
    "rallyLength": 4.01,
    "rad": null,
    "unretRate": 0.435,
-   "cpiSource": "https://i.postimg.cc/htW1wjjK/xxxx.jpg"
+   "cpiSource": "https://i.postimg.cc/htW1wjjK/xxxx.jpg",
+   "cpiSourceLocal": "/sources/0b5627f75fc8.webp",
+   "cpiSourceThumb": "/sources/0b5627f75fc8-t.webp"
   }
  ]
 }
