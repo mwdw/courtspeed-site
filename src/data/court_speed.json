@@ -198,7 +198,9 @@
    "rallyLength": null,
    "rad": null,
    "unretRate": null,
-   "cpiSource": "https://i.ibb.co/93brzhF0/London-Updated.jpg"
+   "cpiSource": "https://i.ibb.co/93brzhF0/London-Updated.jpg",
+   "cpiSourceLocal": "/sources/213ce96a8cca.webp",
+   "cpiSourceThumb": "/sources/213ce96a8cca-t.webp"
   }
  ],
  "2013": [
@@ -243,7 +245,9 @@
    "rallyLength": null,
    "rad": null,
    "unretRate": null,
-   "cpiSource": "https://i.ibb.co/9mG6SPmK/DOWfl7.png"
+   "cpiSource": "https://i.ibb.co/9mG6SPmK/DOWfl7.png",
+   "cpiSourceLocal": "/sources/94dab49b1312.webp",
+   "cpiSourceThumb": "/sources/94dab49b1312-t.webp"
   },
   {
    "tournament": "Monte Carlo",
@@ -401,7 +405,9 @@
    "rallyLength": null,
    "rad": null,
    "unretRate": null,
-   "cpiSource": "https://i.ibb.co/93brzhF0/London-Updated.jpg"
+   "cpiSource": "https://i.ibb.co/93brzhF0/London-Updated.jpg",
+   "cpiSourceLocal": "/sources/213ce96a8cca.webp",
+   "cpiSourceThumb": "/sources/213ce96a8cca-t.webp"
   }
  ],
  "2014": [
@@ -446,7 +452,9 @@
    "rallyLength": null,
    "rad": null,
    "unretRate": null,
-   "cpiSource": "https://i.ibb.co/9mG6SPmK/DOWfl7.png"
+   "cpiSource": "https://i.ibb.co/9mG6SPmK/DOWfl7.png",
+   "cpiSourceLocal": "/sources/94dab49b1312.webp",
+   "cpiSourceThumb": "/sources/94dab49b1312-t.webp"
   },
   {
    "tournament": "Monte Carlo",
@@ -604,7 +612,9 @@
    "rallyLength": null,
    "rad": null,
    "unretRate": null,
-   "cpiSource": "https://i.ibb.co/93brzhF0/London-Updated.jpg"
+   "cpiSource": "https://i.ibb.co/93brzhF0/London-Updated.jpg",
+   "cpiSourceLocal": "/sources/213ce96a8cca.webp",
+   "cpiSourceThumb": "/sources/213ce96a8cca-t.webp"
   }
  ],
  "2015": [
@@ -649,7 +659,9 @@
    "rallyLength": null,
    "rad": null,
    "unretRate": null,
-   "cpiSource": "https://i.ibb.co/9mG6SPmK/DOWfl7.png"
+   "cpiSource": "https://i.ibb.co/9mG6SPmK/DOWfl7.png",
+   "cpiSourceLocal": "/sources/94dab49b1312.webp",
+   "cpiSourceThumb": "/sources/94dab49b1312-t.webp"
   },
   {
    "tournament": "Monte Carlo",
@@ -807,7 +819,9 @@
    "rallyLength": null,
    "rad": null,
    "unretRate": null,
-   "cpiSource": "https://i.ibb.co/93brzhF0/London-Updated.jpg"
+   "cpiSource": "https://i.ibb.co/93brzhF0/London-Updated.jpg",
+   "cpiSourceLocal": "/sources/213ce96a8cca.webp",
+   "cpiSourceThumb": "/sources/213ce96a8cca-t.webp"
   }
  ],
  "2016": [
@@ -855,7 +869,9 @@
    "rallyLength": null,
    "rad": null,
    "unretRate": null,
-   "cpiSource": "https://i.ibb.co/9mG6SPmK/DOWfl7.png"
+   "cpiSource": "https://i.ibb.co/9mG6SPmK/DOWfl7.png",
+   "cpiSourceLocal": "/sources/94dab49b1312.webp",
+   "cpiSourceThumb": "/sources/94dab49b1312-t.webp"
   },
   {
    "tournament": "Monte Carlo",
@@ -1031,7 +1047,9 @@
    "rallyLength": null,
    "rad": null,
    "unretRate": null,
-   "cpiSource": "https://i.ibb.co/93brzhF0/London-Updated.jpg"
+   "cpiSource": "https://i.ibb.co/93brzhF0/London-Updated.jpg",
+   "cpiSourceLocal": "/sources/213ce96a8cca.webp",
+   "cpiSourceThumb": "/sources/213ce96a8cca-t.webp"
   }
  ],
  "2017": [
@@ -1082,9 +1100,7 @@
    "rallyLength": null,
    "rad": null,
    "unretRate": null,
-   "cpiSource": "https://i.snipboard.io/DOWfl7.jpg",
-   "cpiSourceLocal": "/sources/94dab49b1312.webp",
-   "cpiSourceThumb": "/sources/94dab49b1312-t.webp"
+   "cpiSource": "https://i.snipboard.io/DOWfl7.jpg"
   },
   {
    "tournament": "Monte Carlo",
@@ -1269,7 +1285,9 @@
    "rallyLength": null,
    "rad": null,
    "unretRate": null,
-   "cpiSource": "https://i.ibb.co/93brzhF0/London-Updated.jpg"
+   "cpiSource": "https://i.ibb.co/93brzhF0/London-Updated.jpg",
+   "cpiSourceLocal": "/sources/213ce96a8cca.webp",
+   "cpiSourceThumb": "/sources/213ce96a8cca-t.webp"
   }
  ],
  "2018": [
@@ -1492,7 +1510,9 @@
    "rallyLength": null,
    "rad": null,
    "unretRate": null,
-   "cpiSource": "https://i.ibb.co/93brzhF0/London-Updated.jpg"
+   "cpiSource": "https://i.ibb.co/93brzhF0/London-Updated.jpg",
+   "cpiSourceLocal": "/sources/213ce96a8cca.webp",
+   "cpiSourceThumb": "/sources/213ce96a8cca-t.webp"
   }
  ],
  "2019": [
@@ -2099,7 +2119,9 @@
    "rallyLength": 4.46,
    "rad": null,
    "unretRate": 0.355,
-   "cpiSource": "https://i.ibb.co/HTtgtNGV/the-process-of-speeding-up-the-courts-in-recent-years-v0-vsmwm7hp4pxd1.jpg"
+   "cpiSource": "https://i.ibb.co/HTtgtNGV/the-process-of-speeding-up-the-courts-in-recent-years-v0-vsmwm7hp4pxd1.jpg",
+   "cpiSourceLocal": "/sources/5a393ea66110.webp",
+   "cpiSourceThumb": "/sources/5a393ea66110-t.webp"
   },
   {
    "tournament": "ATP Finals",
@@ -2114,7 +2136,9 @@
    "rallyLength": 4.3,
    "rad": null,
    "unretRate": 0.44,
-   "cpiSource": "https://i.ibb.co/mVXz87dy/Untitled-2.jpg"
+   "cpiSource": "https://i.ibb.co/mVXz87dy/Untitled-2.jpg",
+   "cpiSourceLocal": "/sources/1a6ae9605961.webp",
+   "cpiSourceThumb": "/sources/1a6ae9605961-t.webp"
   }
  ],
  "2022": [
@@ -2306,7 +2330,9 @@
    "rallyLength": 4.2,
    "rad": null,
    "unretRate": 0.349,
-   "cpiSource": "https://i.ibb.co/HTtgtNGV/the-process-of-speeding-up-the-courts-in-recent-years-v0-vsmwm7hp4pxd1.jpg"
+   "cpiSource": "https://i.ibb.co/HTtgtNGV/the-process-of-speeding-up-the-courts-in-recent-years-v0-vsmwm7hp4pxd1.jpg",
+   "cpiSourceLocal": "/sources/5a393ea66110.webp",
+   "cpiSourceThumb": "/sources/5a393ea66110-t.webp"
   },
   {
    "tournament": "ATP Finals",
@@ -2321,7 +2347,9 @@
    "rallyLength": 4.08,
    "rad": null,
    "unretRate": 0.464,
-   "cpiSource": "https://i.ibb.co/JFFmskYT/Screenshot-2024-11-15-at-19-28-57.png"
+   "cpiSource": "https://i.ibb.co/JFFmskYT/Screenshot-2024-11-15-at-19-28-57.png",
+   "cpiSourceLocal": "/sources/9b1fb258b2e5.webp",
+   "cpiSourceThumb": "/sources/9b1fb258b2e5-t.webp"
   }
  ],
  "2023": [
@@ -2530,7 +2558,9 @@
    "rallyLength": 4.08,
    "rad": null,
    "unretRate": null,
-   "cpiSource": "https://i.ibb.co/HTtgtNGV/the-process-of-speeding-up-the-courts-in-recent-years-v0-vsmwm7hp4pxd1.jpg"
+   "cpiSource": "https://i.ibb.co/HTtgtNGV/the-process-of-speeding-up-the-courts-in-recent-years-v0-vsmwm7hp4pxd1.jpg",
+   "cpiSourceLocal": "/sources/5a393ea66110.webp",
+   "cpiSourceThumb": "/sources/5a393ea66110-t.webp"
   },
   {
    "tournament": "ATP Finals",
@@ -2545,7 +2575,9 @@
    "rallyLength": 4.1,
    "rad": null,
    "unretRate": 0.451,
-   "cpiSource": "https://i.ibb.co/JFFmskYT/Screenshot-2024-11-15-at-19-28-57.png"
+   "cpiSource": "https://i.ibb.co/JFFmskYT/Screenshot-2024-11-15-at-19-28-57.png",
+   "cpiSourceLocal": "/sources/9b1fb258b2e5.webp",
+   "cpiSourceThumb": "/sources/9b1fb258b2e5-t.webp"
   }
  ],
  "2024": [
@@ -2772,7 +2804,9 @@
    "rallyLength": 4.39,
    "rad": null,
    "unretRate": 0.4,
-   "cpiSource": "https://i.ibb.co/mVXz87dy/Untitled-2.jpg"
+   "cpiSource": "https://i.ibb.co/mVXz87dy/Untitled-2.jpg",
+   "cpiSourceLocal": "/sources/1a6ae9605961.webp",
+   "cpiSourceThumb": "/sources/1a6ae9605961-t.webp"
   }
  ],
  "2025": [
@@ -2964,7 +2998,9 @@
    "rallyLength": 4.02,
    "rad": 0.9451,
    "unretRate": 0.372,
-   "cpiSource": "https://i.ibb.co/hhSf1B4/G2-UVFo-CXAAEFj-PO-1.jpg"
+   "cpiSource": "https://i.ibb.co/hhSf1B4/G2-UVFo-CXAAEFj-PO-1.jpg",
+   "cpiSourceLocal": "/sources/d53171ed22ec.webp",
+   "cpiSourceThumb": "/sources/d53171ed22ec-t.webp"
   },
   {
    "tournament": "Paris",
@@ -2979,7 +3015,9 @@
    "rallyLength": 4.05,
    "rad": null,
    "unretRate": 0.381,
-   "cpiSource": "https://i.ibb.co/rGbdJVYm/Untitled-2xxx.jpg"
+   "cpiSource": "https://i.ibb.co/rGbdJVYm/Untitled-2xxx.jpg",
+   "cpiSourceLocal": "/sources/e0e1de515382.webp",
+   "cpiSourceThumb": "/sources/e0e1de515382-t.webp"
   },
   {
    "tournament": "ATP Finals",
