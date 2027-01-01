@@ -1,7 +1,10 @@
 # Court Speed
 
 Static rebuild of [courtspeed.com](https://courtspeed.com): the Court Pace Index database for the
-Grand Slams, Masters 1000s and ATP Finals, 2012 to 2026.
+Grand Slams, Masters 1000s and ATP Finals, from 2012 onwards.
+
+Each season is a "CPI YYYY" tab in the sheet. Years are discovered from those tabs, so adding next
+season's tab is all it takes: the column, page titles and rolling windows follow automatically.
 
 ## How it works
 
