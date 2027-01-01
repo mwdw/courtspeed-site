@@ -2,7 +2,19 @@
 import raw from '../data/court_speed.json' with { type: 'json' };
 
 export const DATA = raw;
-export const YEARS = Array.from({ length: 15 }, (_, i) => String(2012 + i));
+// Years come from the data (one per "CPI YYYY" tab the sync found), never pinned.
+export const YEARS = Object.keys(raw).filter(y => /^\d{4}$/.test(y)).sort();
+export const FIRST_YEAR = +YEARS[0];
+export const LAST_YEAR = +YEARS[YEARS.length - 1];   // latest tab, may still be empty
+export const SPAN = `${FIRST_YEAR}–${LAST_YEAR}`;    // e.g. page titles "2012–2027"
+// Latest season with any recorded metric. The sidebar trend window keys off this,
+// so a new empty tab doesn't shift it until results land.
+export const LATEST = Math.max(...YEARS.filter(y => (raw[y] || []).some(r =>
+  r.cpi != null || r.aceRate != null || r.rallyLength != null || r.unretRate != null)).map(Number));
+// "4yr" column is decided TOURNAMENT BY TOURNAMENT (see anchor in render.mjs matrix()):
+// the newest season counts for a tournament only once that tournament has a value
+// for it. Until then its window stays on the previous four seasons.
+export const AVG_SPAN = `latest four seasons: ${LAST_YEAR - 4}–${LAST_YEAR - 1}, or ${LAST_YEAR - 3}–${LAST_YEAR} once that tournament's ${LAST_YEAR} value is in`;
 export const ORDER = ['Australian Open', 'Indian Wells', 'Miami', 'Monte Carlo', 'Madrid', 'Rome',
   'Roland Garros', 'Wimbledon', 'Canadian Open', 'Cincinnati', 'US Open',
   'Shanghai', 'Paris', 'ATP Finals'];

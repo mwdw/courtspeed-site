@@ -2,7 +2,9 @@
 import {
   R, YEARS, ORDER, SLAMS, COVID, VENUE, MONTH, BALLCHANGE,
   surfaceOf, cpiBand, radBand, bandFromScore, aceBand, rallyBand, unretBand, BAND_LABEL,
+  LATEST, LAST_YEAR, AVG_SPAN,
 } from './data.mjs';
+export { AVG_SPAN };
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const fmtPct = v => (v * 100).toFixed(1);
@@ -31,7 +33,7 @@ export const VIEWS = {
 export function thRow(extraLabel) {
   const yh = YEARS.map(y =>
     `<th class="yh" data-year="${y}" title="Click for ${y} season summary">’${y.slice(2)}</th>`).join('');
-  const last = extraLabel ? `<th class="avgh" title="${esc(extraLabel)}">3yr</th>` : '';
+  const last = extraLabel ? `<th class="avgh" title="${esc(extraLabel)}">4yr</th>` : '';
   return `<tr><th>Tournament</th>${yh}${last}</tr>`;
 }
 
@@ -105,7 +107,10 @@ export function matrix(viewKey, { avg = false, ballmarks = false, novc = false }
     }
     let avgCell = '';
     if (avg) {
-      const recent = vals.filter(([yy]) => yy >= 2023).map(([, x]) => x);
+      // Per tournament: the newest tab's season counts only once THIS tournament
+      // has a value for it; otherwise the window ends the season before.
+      const anchor = vals.some(([yy]) => yy === LAST_YEAR) ? LAST_YEAR : LAST_YEAR - 1;
+      const recent = vals.filter(([yy]) => yy >= anchor - 3 && yy <= anchor).map(([, x]) => x);
       if (recent.length) {
         const m = recent.reduce((a, b) => a + b) / recent.length;
         const b = v.avgband ? v.avgband(m) : null;
@@ -155,14 +160,16 @@ export function sidebar(now = new Date()) {
      events already played this year contribute '23→'26, the rest '22→'25.
      Windows are aligned by relative season (t-3 … t) and averaged across the
      panel, so the composition is identical at every point and can't fake a trend.
-     A window only qualifies if it's 4 seasons deep and starts in 2022 or later. */
+     A window qualifies if it's 4 seasons deep, spans at most 5 years and ends
+     no earlier than last season. Judged per tournament, so one event's new
+     result never drops another event from the panel. */
   const windowFor = (t, key) => {
     const yrs = YEARS.filter(y => {
       const r = R.get(`${t}|${y}`);
       return r && r[key] != null && (r.surface || '').startsWith('Hard');
     });
     const w = yrs.slice(-4);
-    return (w.length === 4 && +w[0] >= 2022) ? w : null;
+    return (w.length === 4 && +w[0] >= +w[3] - 4 && +w[3] >= LATEST - 1) ? w : null;
   };
   const spark = vals => {
     const pts = vals.map((v, i) => [i, v]).filter(p => p[1] != null);
