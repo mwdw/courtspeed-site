@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SPAN } from '../lib/data.mjs';
 import { matrix, thRow } from '../lib/render.mjs';
 ---
-<Base path="/champions" title="ATP Champions by Tournament 2012–2026 | Court Speed">
+<Base path="/champions" title={`ATP Champions by Tournament ${SPAN} | Court Speed`}>
   <div class="tablewrap"><table>
     <thead set:html={thRow()} />
     <tbody set:html={matrix('champions')} />

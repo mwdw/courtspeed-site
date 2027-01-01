@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import { matrix, thRow, LEGEND } from '../lib/render.mjs';
+import { matrix, thRow, LEGEND, AVG_SPAN } from '../lib/render.mjs';
 ---
 <Base path="/weather-altitude" title="Weather, Altitude & Air Density by Tournament | Court Speed">
   <div class="tablewrap"><table>
-    <thead set:html={thRow('Average of available RAD, 2023–2026')} />
+    <thead set:html={thRow(`Average of available RAD, ${AVG_SPAN}`)} />
     <tbody set:html={matrix('conditions', { avg: true })} />
   </table></div>
   <div class="legend">

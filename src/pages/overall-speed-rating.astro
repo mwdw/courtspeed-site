@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SPAN } from '../lib/data.mjs';
 import { matrix, thRow } from '../lib/render.mjs';
 ---
-<Base path="/overall-speed-rating" title="Overall Court Speed Ratings 2012–2026 | Court Speed">
+<Base path="/overall-speed-rating" title={`Overall Court Speed Ratings ${SPAN} | Court Speed`}>
   <div class="tablewrap"><table>
     <thead set:html={thRow()} />
     <tbody set:html={matrix('osr')} />
