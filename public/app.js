@@ -181,6 +181,8 @@ function chartSVG(t, m, W, H) {
   const data = YEARS.map(y => { const r = D[t + '|' + y]; return [y, r && r[m] != null ? r[m] : null]; });
   const firstIdx = data.findIndex(d => d[1] != null);
   if (firstIdx < 0) return null;
+  /* no empty slot for the newest season until this tournament has a value */
+  if (data[data.length - 1][1] == null) data.pop();
   const dom = data.slice(firstIdx);
   const pts = dom.map((d, i) => [i, d[1], d[0]]).filter(d => d[1] != null);
   if (pts.length < 4) return null;
