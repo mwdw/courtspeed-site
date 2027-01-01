@@ -23,7 +23,12 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const SHEET_ID = '1artEsVLOOjwSEafl4RfMnLhfEUnsQKa7aQNIyaPVnLI';
 const XLSX_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=xlsx`;
-const YEARS = Array.from({ length: 15 }, (_, i) => 2012 + i);
+// Years are DISCOVERED from the sheet's "CPI YYYY" tabs, never pinned (they
+// were pinned to 2012-2026 until Jan 2027). Candidates run to NEXT year so a
+// tab created in advance, e.g. CPI 2028 in December, is picked up.
+const FIRST_YEAR = 2012;
+const CANDIDATE_YEARS = Array.from({ length: new Date().getUTCFullYear() + 2 - FIRST_YEAR }, (_, i) => FIRST_YEAR + i);
+let YEARS = [];
 const HEADERS = {
   'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36',
   'Accept': '*/*',
@@ -70,7 +75,7 @@ async function loadWorkbook() {
     return XLSX.read(readFileSync(process.env.SYNC_XLSX), { type: 'buffer' });
   }
   console.log('fetching sheet xlsx export…');
-  const res = await fetch(XLSX_URL, { redirect: 'follow', headers: HEADERS });
+  const res = await fetch(XLSX_URL, { redirect: 'follow', headers: HEADERS, signal: AbortSignal.timeout(30000) });
   if (!res.ok) throw new Error(`xlsx export failed: ${res.status}`);
   return XLSX.read(Buffer.from(await res.arrayBuffer()), { type: 'buffer' });
 }
@@ -80,12 +85,29 @@ async function loadWorkbook() {
 async function loadWorkbookGviz() {
   console.log('xlsx export blocked — falling back to per-tab gviz CSV…');
   const wb = { Sheets: {} };
-  for (const year of YEARS) {
+  // All tabs at once, each with a time limit and one retry, so a slow or failed
+  // response can't hang the build or cost us a year.
+  const get = async year => {
     const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('CPI ' + year)}`;
-    const res = await fetch(url, { redirect: 'follow', headers: HEADERS });
-    if (!res.ok) { console.warn(`gviz CPI ${year}: ${res.status}`); continue; }
-    wb.Sheets[`CPI ${year}`] = XLSX.read(await res.text(), { type: 'string' }).Sheets.Sheet1;
-  }
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const res = await fetch(url, { redirect: 'follow', headers: HEADERS, signal: AbortSignal.timeout(20000) });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.text();
+      } catch (e) { console.warn(`gviz CPI ${year} attempt ${attempt}: ${e.message}`); }
+    }
+    return null;
+  };
+  const texts = await Promise.all(CANDIDATE_YEARS.map(get));
+  CANDIDATE_YEARS.forEach((year, i) => {
+    if (texts[i] == null) return;
+    const ws = XLSX.read(texts[i], { type: 'string' }).Sheets.Sheet1;
+    // gviz does NOT error for a missing tab: it silently returns the FIRST tab
+    // (the CPI notes). Only accept a tab whose A1 names this year.
+    const a1 = String(ws?.A1?.v ?? '');
+    if (a1.includes(String(year))) { wb.Sheets[`CPI ${year}`] = ws; return; }
+    if (/^Tournament\b/i.test(a1)) console.warn(`tab "CPI ${year}" ignored: its A1 says "${a1}", expected "Tournament (${year})"`);
+  });
   return wb;
 }
 
@@ -96,6 +118,20 @@ try {
   console.warn(String(e));
   wb = await loadWorkbookGviz();
 }
+YEARS = Object.keys(wb.Sheets || {})
+  .map(n => Number((n.match(/^CPI (\d{4})$/) || [])[1]))
+  .filter(Boolean).sort((a, b) => a - b);
+// Refuse to write a gutted dataset: no gaps from 2012, and never lose a year the
+// previous sync had (this is what protects the NEWEST year). Failing here fails
+// the build/Action, which leaves the live site untouched.
+let prevYears = [];
+try { prevYears = Object.keys(JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'court_speed.json'), 'utf8'))).map(Number); } catch { /* first run */ }
+const lost = prevYears.filter(y => !YEARS.includes(y));
+if (YEARS[0] !== FIRST_YEAR || YEARS.length !== YEARS[YEARS.length - 1] - FIRST_YEAR + 1 || YEARS.length < 15 || lost.length) {
+  console.error(`sync aborted: found ${YEARS.join(',') || 'no year tabs'}${lost.length ? `; missing ${lost.join(',')}` : ''}`);
+  process.exit(1);
+}
+console.log(`year tabs: ${YEARS[0]}-${YEARS[YEARS.length - 1]}`);
 const data = {};
 for (const year of YEARS) {
   const ws = wb.Sheets[`CPI ${year}`];
