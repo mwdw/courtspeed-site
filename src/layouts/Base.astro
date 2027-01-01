@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { clientPayload } from '../lib/data.mjs';
+import { clientPayload, SPAN } from '../lib/data.mjs';
 import { sidebar, logoSvg } from '../lib/render.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -18,8 +18,8 @@ interface Props {
   showBar?: boolean;     // surface filters + search
 }
 const {
-  title = 'Court Speed — Court Pace Index database, 2012–2026',
-  description = 'Court Pace Index (CPI), ace rates, rally lengths and air density for the Grand Slams, Masters 1000s and ATP Finals, 2012–2026.',
+  title = `Court Speed — Court Pace Index database, ${SPAN}`,
+  description = `Court Pace Index (CPI), ace rates, rally lengths and air density for the Grand Slams, Masters 1000s and ATP Finals, ${SPAN}.`,
   path,
   showBar = true,
 } = Astro.props;
@@ -80,7 +80,7 @@ document.documentElement.dataset.theme =
   </div>
   <div class="brand"><Fragment set:html={logoSvg('mark')} /><h1>Court Speed</h1></div>
   <p class="sub">Court Pace Index measurements for the Grand Slams, Masters 1000s and ATP Finals,
-  <b>2012–2026</b> — with ace rates, rally lengths and air density. Updated through the season,
+  <b>{SPAN}</b> — with ace rates, rally lengths and air density. Updated through the season,
   sourced from official ATP/TennisTV data.</p>
   <nav>
     {NAV.map(([href, label, short]) => <a href={href} class={path === href ? 'on' : ''}><span class="full">{label}</span><span class="short">{short}</span></a>)}
